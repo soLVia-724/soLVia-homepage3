@@ -59,3 +59,13 @@ main>.lp-cta{padding:0 20px 40px}
 /* 重要なボタンはオレンジで強調（背景は藍色と水色のまま） */
 .lp-cta .lp-btn,.lp-head-btn,#solviaForm .form-submit-btn{background:#c2410c;border-color:#c2410c;color:#fff!important}
 .lp-cta .lp-btn{box-shadow:0 4px 0 #8a2d07}
+/* フッターのSNSアイコン */
+.lp-footer .social-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px;margin:0 0 24px}
+.lp-footer .social-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lp-footer .social-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;color:#fff}
+.lp-footer .social-icon svg{width:24px;height:24px}
+.lp-footer .social-line{background:#06C755}
+.lp-footer .social-instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.lp-footer .social-tiktok,.lp-footer .social-x{background:#000;border:1px solid #4a5674}
+.lp-footer .social-youtube{background:#f00}
+.lp-footer .social-item-label{font-size:.7rem;white-space:nowrap}
