@@ -915,7 +915,7 @@ body.sim-open{overflow:hidden;}
   font-family:'Noto Sans JP',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.05em;
   cursor:pointer;transition:background .25s ease,color .25s ease;
 }
-.form-submit-btn:hover{background:var(--cta-dark);border-color:var(--cta-dark);}
+.form-submit-btn:hover{background:var(--cta-dark);border-color:var(--cta-dark);color:var(--white);}
 .form-submit-btn:disabled{opacity:.5;cursor:not-allowed;}
 
 .form-status{

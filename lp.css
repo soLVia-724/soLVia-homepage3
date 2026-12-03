@@ -1,10 +1,10 @@
-/* 配色：ベース(白・淡青)70% / メイン(紺)25% / アクセント(橙)5%=CTA専用 */
-:root{--lp-base:#fff;--lp-tint:#f2f6fc;--lp-main:#16336b;--lp-accent:#c2410c;--lp-text:#1f2937}
+/* 配色：藍色と水色（元サイトの配色）。CTAは水色地に藍色の文字 */
+:root{--lp-base:#fff;--lp-tint:#eaf6fc;--lp-main:#0d1b36;--lp-accent:#4fb3e0;--lp-text:#1f2937}
 body.lp{margin:0;background:var(--lp-base);color:var(--lp-text);font-family:"Noto Sans JP",sans-serif;line-height:1.8;text-align:left}
 .lp *{box-sizing:border-box}.lp img{max-width:100%;display:block}
 .lp-header{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 20px;border-bottom:1px solid #dbe3f0}
 .lp-brand{font-weight:700;color:var(--lp-main);font-size:1.2rem}.lp-brand small{font-size:.7rem}
-.lp-head-btn{margin-left:auto;background:var(--lp-accent);color:#fff!important;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem;text-decoration:none}
+.lp-head-btn{margin-left:auto;background:var(--lp-accent);color:#0d1b36!important;border-radius:999px;padding:6px 16px;font-weight:700;font-size:.85rem;text-decoration:none}
 .lp-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .lp-hero{background:var(--lp-tint);padding:18px 0 28px}
 .lp-hero-grid{display:grid;gap:20px}
@@ -29,21 +29,33 @@ body.lp{margin:0;background:var(--lp-base);color:var(--lp-text);font-family:"Not
 .lp details{margin-bottom:10px}.lp summary{font-weight:700;cursor:pointer}
 /* CTA（全ページ共通） */
 .lp-cta{max-width:520px;margin:36px auto 0;text-align:center}
-.lp-cta .lp-btn{display:block;background:#c2410c;color:#fff;border-radius:999px;padding:12px 16px;font-weight:700;font-size:1.1rem;line-height:1.4;text-decoration:none;box-shadow:0 4px 0 #8a2d07}
+.lp-cta .lp-btn{display:block;background:#4fb3e0;color:#0d1b36;border-radius:999px;padding:12px 16px;font-weight:700;font-size:1.1rem;line-height:1.4;text-decoration:none;box-shadow:0 4px 0 #2b7fab}
 .lp-btn small{display:block;font-size:.78rem}
-.lp-btn:hover{filter:brightness(1.08)}.lp-btn:focus-visible{outline:3px solid #16336b;outline-offset:3px}
+.lp-btn:hover{filter:brightness(1.08)}.lp-btn:focus-visible{outline:3px solid #0d1b36;outline-offset:3px}
 .lp-micro{font-size:.75rem;line-height:1.6;margin:10px 0 0;text-align:center}
 .lp-hero .lp-cta{margin:0}
 main>.lp-cta{padding:0 20px 40px}
-.lp-footer{background:#16336b;color:#fff;padding:32px 20px;font-size:.8rem;line-height:1.8;text-align:left}
+.lp-footer{background:#0d1b36;color:#fff;padding:32px 20px;font-size:.8rem;line-height:1.8;text-align:left}
 .lp-footer a{color:#fff}.lp-legal{display:flex;flex-wrap:wrap;gap:4px 16px}
 /* 下層ページ・フォーム */
 .page-v2 .desc,.page-v2 .story-text p,.page-v2 .contact-note{text-align:left}
-.lp-form-head{background:#f2f6fc;padding:20px 0;text-align:center}.lp-form-head h1{font-size:clamp(1.3rem,5.5vw,2rem);color:#16336b;margin:0}
+.lp-form-head{background:#eaf6fc;padding:20px 0;text-align:center}.lp-form-head h1{font-size:clamp(1.3rem,5.5vw,2rem);color:#0d1b36;margin:0}
 .lp-form-section{padding-top:24px!important}
-.lp-after{background:#fff;border:2px solid #16336b;border-radius:10px;padding:16px 20px;margin:0 auto 28px;max-width:720px;text-align:left}
+.lp-after{background:#fff;border:2px solid #0d1b36;border-radius:10px;padding:16px 20px;margin:0 auto 28px;max-width:720px;text-align:left}
 .lp-after h2{font-size:1.1rem;margin:0 0 8px}.lp-after ol{margin:0;padding-left:1.4em;font-size:.9rem;line-height:1.8}
 .lp-optional{margin-bottom:24px}.lp-optional summary{cursor:pointer;font-weight:700;padding:10px 0}
-#solviaForm .form-submit-btn{background:#c2410c;border-color:#c2410c;color:#fff}
+#solviaForm .form-submit-btn{background:#4fb3e0;border-color:#4fb3e0;color:#0d1b36}
 @media(min-width:800px){.lp-hero{padding:48px 0}.lp-hero-grid{grid-template-columns:55fr 45fr;align-items:center}.lp h1{font-size:2.9rem}}
 @media(min-width:800px) and (max-height:700px){.lp-hero{padding:20px 0}.lp h1{font-size:2.4rem}}
+/* トップのヘッダーと最初の画面：藍色の背景に水色 */
+.lp-header{background:#0d1b36;border-bottom-color:#1a4a85}
+.lp-brand{color:#fff}
+.lp-hero{background:linear-gradient(120deg,#0d1b36 55%,#1a4a85 135%);color:#fff}
+.lp .lp-hero h1{color:#fff}
+.lp .lp-hero h1 em{background:none;color:#4fb3e0}
+.lp-target{background:#4fb3e0;color:#0d1b36}
+.lp thead th{background:#1a4a85}
+.lp-sec h2::after{content:"";display:block;width:56px;height:4px;margin-top:10px;background:#4fb3e0;border-radius:2px}
+/* 重要なボタンはオレンジで強調（背景は藍色と水色のまま） */
+.lp-cta .lp-btn,.lp-head-btn,#solviaForm .form-submit-btn{background:#c2410c;border-color:#c2410c;color:#fff!important}
+.lp-cta .lp-btn{box-shadow:0 4px 0 #8a2d07}
