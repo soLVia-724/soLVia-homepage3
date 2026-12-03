@@ -3,103 +3,6 @@ document.getElementById('menuBtn')?.addEventListener('click', () => {
 });
 
 /* =========================================
-   スクロールで要素がふわっと現れる演出
-========================================= */
-(function () {
-  const revealSelectors = [
-    '.hero-eyebrow', '.hero h1', '.hero p.lead', '.hero-cta',
-    '.section .eyebrow', '.section > .wrap > h2', '.section .desc',
-    '.about-feature', '.material-card', '.cycle-step', '.timeline-step',
-    '.article-card', '.stat-card', '.price-card',
-    '.persona-list li', '.week-row', '.feature-checklist li', '.callout-box'
-  ];
-
-  const els = document.querySelectorAll(revealSelectors.join(','));
-  if (!els.length) return;
-
-  els.forEach((el, i) => {
-    el.classList.add('solvia-reveal');
-    el.style.transitionDelay = (i % 6) * 0.08 + 's';
-  });
-
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(el => el.classList.add('is-visible'));
-    return;
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-  els.forEach(el => io.observe(el));
-})();
-
-/* =========================================
-   ヒーロー：漂う光の粒子演出
-========================================= */
-(function () {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const canvas = document.createElement('canvas');
-  canvas.className = 'hero-particles';
-  hero.prepend(canvas);
-  const ctx = canvas.getContext('2d');
-
-  let w, h, particles;
-
-  function resize() {
-    w = canvas.width = hero.offsetWidth;
-    h = canvas.height = hero.offsetHeight;
-  }
-
-    function makeParticles() {
-    const count = Math.max(34, Math.round(w / 32));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2.4 + 0.8,
-      speed: Math.random() * 0.7 + 0.18,
-      drift: (Math.random() - 0.5) * 0.5,
-      alpha: Math.random() * 0.6 + 0.25
-    }));
-  }
-
-  function tick() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#4fb3e0';
-    particles.forEach(p => {
-      p.y -= p.speed;
-      p.x += p.drift;
-      if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
-      if (p.x < -4) p.x = w + 4;
-      if (p.x > w + 4) p.x = -4;
-      ctx.globalAlpha = p.alpha;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(tick);
-  }
-
-  resize();
-  makeParticles();
-  tick();
-
-  window.addEventListener('resize', () => {
-    resize();
-    makeParticles();
-  });
-})();
-
-/* =========================================
    数字のカウントアップ演出
    使い方: <span data-counter="500" data-counter-suffix="+">0</span>
 ========================================= */
@@ -135,72 +38,7 @@ document.getElementById('menuBtn')?.addEventListener('click', () => {
 })();
 
 /* =========================================
-   ヒーロー見出し：1文字ずつ大きく登場
-========================================= */
-(function () {
-  const h1 = document.querySelector('.hero h1');
-  if (!h1) return;
-
-  const nodes = Array.from(h1.childNodes);
-  const frag = document.createDocumentFragment();
-  let idx = 0;
-
-  nodes.forEach(node => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      node.textContent.split('').forEach(ch => {
-        const span = document.createElement('span');
-        span.className = 'hero-char';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        span.style.animationDelay = (idx * 0.028) + 's';
-        idx++;
-        frag.appendChild(span);
-      });
-    } else {
-      frag.appendChild(node.cloneNode(true));
-    }
-  });
-
-  h1.innerHTML = '';
-  h1.appendChild(frag);
-})();
-
-/* =========================================
-   ヒーロー背景ライン：スクロールでパララックス
-========================================= */
-(function () {
-  const viaLine = document.querySelector('.via-line');
-  if (!viaLine) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    viaLine.style.transform = `translateY(${y * 0.18}px)`;
-  }, { passive: true });
-})();
-
-/* =========================================
-   カーソルに追従する光（ヒーロー内のみ）
-========================================= */
-(function () {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const spot = document.createElement('div');
-  spot.className = 'hero-spotlight';
-  hero.appendChild(spot);
-
-  hero.addEventListener('mousemove', (e) => {
-    const rect = hero.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    spot.style.setProperty('--x', x + '%');
-    spot.style.setProperty('--y', y + '%');
-  });
-})();
-
-/* =========================================
-   CONTACT FORM: Formspree送信処理
+   CONTACT FORM: 必須チェック＋Formspree送信処理
 ========================================= */
 (function () {
   var form = document.getElementById('solviaForm');
@@ -208,37 +46,54 @@ document.getElementById('menuBtn')?.addEventListener('click', () => {
 
   var statusEl = document.getElementById('formStatus');
   var submitBtn = document.getElementById('formSubmitBtn');
+  var btnLabel = submitBtn.textContent;
+  var subjects = form.querySelectorAll('input[name="科目"]');
+  var sending = false;
+
+  function checkSubjects() {
+    var ok = Array.prototype.some.call(subjects, function (x) { return x.checked; });
+    if (subjects[0]) subjects[0].setCustomValidity(ok ? '' : '科目を1つ以上選択してください。');
+  }
+  form.addEventListener('change', checkSubjects);
+  checkSubjects();
+
+  function show(type, message, linkText, href) {
+    statusEl.textContent = message;
+    var a = document.createElement('a');
+    a.textContent = linkText;
+    a.href = href;
+    if (type === 'success') { a.target = '_blank'; a.rel = 'noopener'; a.className = 'form-status-line'; }
+    statusEl.appendChild(a);
+    statusEl.className = 'form-status show ' + type;
+    statusEl.scrollIntoView({ block: 'center' });
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-
+    if (sending) return;
+    sending = true;
     submitBtn.disabled = true;
     submitBtn.textContent = '送信中…';
     statusEl.className = 'form-status';
 
-    var formData = new FormData(form);
-
     fetch(form.action, {
       method: 'POST',
-      body: formData,
+      body: new FormData(form),
       headers: { 'Accept': 'application/json' }
     })
       .then(function (response) {
-        if (response.ok) {
-          statusEl.textContent = 'お申し込みありがとうございました。続けて、下記に表示されている公式LINEをお友だち追加のうえ、質問したい問題の写真をお送りください。内容を確認後、折り返しご連絡いたします。';
-          statusEl.className = 'form-status show success';
-          form.reset();
-        } else {
-          throw new Error('送信に失敗しました');
-        }
+        if (!response.ok) throw new Error('送信に失敗しました');
+        form.reset();
+        checkSubjects();
+        show('success', 'お申し込みを受け付けました。続けて公式LINEを友だち追加し、質問したい問題の写真を送ってください。内容を確認後、公式LINEでご連絡します。', '公式LINEを友だち追加する', 'https://lin.ee/7RnWp3B');
       })
       .catch(function () {
-        statusEl.textContent = '送信に失敗しました。お手数ですが、下記のメールアドレスへ直接ご連絡ください。';
-        statusEl.className = 'form-status show error';
+        show('error', '送信できませんでした。通信状況を確認してもう一度お試しいただくか、メールでご連絡ください：', 'soLVia724.gt@gmail.com', 'mailto:soLVia724.gt@gmail.com');
       })
       .finally(function () {
+        sending = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = '無料体験に申し込む';
+        submitBtn.textContent = btnLabel;
       });
   });
 })();

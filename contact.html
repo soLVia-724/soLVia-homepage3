@@ -1,51 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<script>if(location.hash==="#enroll")location.replace("enroll.html"+location.search);</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>お問い合わせ｜個別オンライン解説サービス｜soLVia</title>
+<title>無料体験のお申し込み（2回まで無料）｜soLVia</title>
 <meta name="description" content="soLViaへのお問い合わせ・無料体験のお申し込みはこちら。小学5・6年生・中学生・高校生向けの個別オンライン解説サービスについてお気軽にお問い合わせください。">
 <link rel="icon" href="assets/logo.JPG">
 <link rel="canonical" href="https://solvia-study.com/contact.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<style>
-.enroll{--e-navy:#16336b;--e-blue:#2b5fc4;--e-line:#cfd9ea;--e-bg:#f4f7fc;--e-err:#c0392b}
-.enroll .e-intro{max-width:760px;margin:0 auto 28px;line-height:1.9}
-.enroll .e-sec{background:#fff;border:1px solid var(--e-line);border-radius:10px;padding:24px 22px;margin:0 auto 22px;max-width:760px}
-.enroll .e-sec h3{margin:0 0 4px;color:var(--e-navy);font-size:1.1rem}
-.enroll .e-sec>.form-help{margin-bottom:18px}
-.enroll .plan-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.enroll .plan{display:block;cursor:pointer}
-.enroll .plan input{position:absolute;opacity:0}
-.enroll .plan-body{display:block;border:2px solid var(--e-line);border-radius:10px;padding:16px;height:100%;background:#fff}
-.enroll .plan input:checked+.plan-body{border-color:var(--e-blue);background:var(--e-bg)}
-.enroll .plan input:focus-visible+.plan-body{outline:3px solid var(--e-blue);outline-offset:2px}
-.enroll .plan-name{font-weight:700;color:var(--e-navy)}
-.enroll .plan-price{display:block;font-size:1.5rem;font-weight:700;margin:4px 0 10px}
-.enroll .plan-price small{font-size:.75rem;font-weight:400}
-.enroll .plan dl{margin:0;font-size:.88rem;line-height:1.8}
-.enroll .plan dt{float:left;clear:left;margin-right:.5em;color:var(--text-soft,#667)}
-.enroll .plan dd{margin:0;font-weight:500}
-.enroll .e-notes{font-size:.85rem;line-height:1.8;margin:12px 0 0;color:var(--text-soft,#667)}
-.enroll .doc{border:1px solid var(--e-line);border-radius:8px;padding:12px 14px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
-.enroll .doc a{color:var(--e-blue);font-weight:500}
-.enroll .doc.unset{border-style:dashed;background:#fff8e6}
-.enroll .doc .badge{font-size:.78rem;color:#8a5a00}
-.enroll .doc .bad{font-size:.78rem;color:var(--e-err)}
-.enroll .e-admin{max-width:760px;margin:0 auto 22px;padding:12px 16px;border-radius:8px;background:#fff3cd;font-size:.88rem;line-height:1.7}
-.enroll .e-err{display:block;color:var(--e-err);font-size:.82rem;margin-top:6px}
-.enroll .is-invalid{border-color:var(--e-err)!important}
-.enroll .e-actions{display:flex;gap:12px;flex-wrap:wrap;max-width:760px;margin:0 auto}
-.enroll .e-actions button{flex:1 1 200px;min-height:52px}
-.enroll .e-back{background:#fff;border:2px solid var(--e-navy);color:var(--e-navy);border-radius:8px;cursor:pointer;font-size:1rem}
-.enroll table.e-sum{width:100%;border-collapse:collapse;font-size:.92rem}
-.enroll .e-sum th,.enroll .e-sum td{border-bottom:1px solid var(--e-line);padding:10px 8px;text-align:left;vertical-align:top;word-break:break-word}
-.enroll .e-sum th{width:11em;color:var(--e-navy);font-weight:500}
-.enroll .e-done{max-width:760px;margin:0 auto;text-align:center;line-height:2}
-@media(max-width:560px){.enroll .e-sec{padding:18px 14px}.enroll .e-sum th{width:7em}}
-</style>
+<link rel="stylesheet" href="lp.css">
 </head>
 <body class="page-v2">
 
@@ -55,8 +21,9 @@
       <span role="img" aria-label="soLVia ロゴ" style="display:block;flex:0 0 auto;width:36px;height:36px;border-radius:8px;background:#fff url('assets/logo.JPG') no-repeat -22.8px -15.4px / 80.6px auto;"></span>
       <span class="brand-text">ソルビア　オンライン学習塾</span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="メニュー">☰</button>
-    <nav>
+    <button class="menu-btn" id="menuBtn" aria-label="メニュー" hidden>☰</button>
+    
+    <nav hidden>
       <ul id="navList">
         <li><a href="index.html">ホーム</a></li>
         <li><a href="about.html">代表の想い</a></li>
@@ -69,36 +36,23 @@
 </header>
 
 <main>
-  <div class="hero compact">
-    <div class="wrap">
-      <div class="hero-eyebrow">CONTACT</div>
-      <h1>個別オンライン解説サービスへのお問い合わせ</h1>
-      <p class="lead">無料体験や入会、個別オンライン解説サービスに関するご相談は、下のフォームからお気軽にお問い合わせください。</p>
-    </div>
-  </div>
+  <div class="lp-form-head"><div class="wrap">
+    <h1>無料体験のお申し込み（2回まで無料）</h1>
+    <p class="lp-micro">入会金0円・体験後の入会は任意・自動で有料にはなりません・しつこい勧誘なし</p>
+  </div></div>
 
-  <div class="section section-light">
+  <div class="section section-light lp-form-section">
     <div class="wrap">
-      <p class="contact-note">無料体験のお申し込みや、個別オンライン解説サービスに関するご相談など、必要事項をご入力のうえ送信してください。担当より折り返しご連絡いたします。なお、<span class="em-strong">無料体験のみのご利用も大歓迎です。</span>
-体験後のご入会は必須ではありません。無料体験は、お一人様2回までご利用いただけます。
-</p>
-<p class="contact-note">ご契約後の授業のご予約は、このフォームではなく、お渡ししたマイページから行ってください。</p>
-
+      <div class="lp-after">
+        <h2>送信したあとの流れ</h2>
+        <ol>
+          <li>下の<a href="https://lin.ee/7RnWp3B" target="_blank" rel="noopener">公式LINE</a>を友だち追加します（保護者の方もお願いします）。</li>
+          <li>分からない問題の写真をLINEで送ります。解きかけのノートもあると助かります。</li>
+          <li>内容と希望日時を確認し、公式LINEでご連絡します。<!-- 返信期限を約束できる場合は「24時間以内に」を追記 --></li>
+          <li>当日はZoom（難しい場合はLINEビデオ通話）で、1対1の解説を受けます。</li>
+        </ol>
+      </div>
       <form class="solvia-form" id="solviaForm" action="https://formspree.io/f/myeypkrr" method="POST">
-
-        <div class="form-group">
-          <label class="form-label" for="student_name">生徒さんのお名前<span class="required">必須</span></label>
-          <input class="form-input" type="text" id="student_name" name="生徒さんのお名前" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="line_name">LINE上の表示名<span class="required">必須</span></label>
-          <p class="form-help">
-            公式LINEでご連絡する際に必要です。LINEに登録されている「名前」を、絵文字も含めて正確にご記入ください。（例：田中たろう🎮）<br>
-            LINEアプリの「ホーム」→ご自身のアイコンをタップすると確認できます。正確な表記が分からない場合は、分かる範囲でご記入ください。送信後に公式LINEで確認しますので、ご安心ください。
-          </p>
-          <input class="form-input" type="text" id="line_name" name="LINE上の表示名" required>
-        </div>
 
         <div class="form-group">
           <label class="form-label" for="grade">学年<span class="required">必須</span></label>
@@ -136,11 +90,26 @@
         <div class="form-group">
           <label class="form-label" for="hope1">オンライン解説の希望日時（第一希望）<span class="required">必須</span></label>
           <p class="form-help">
-            オンライン解説をご希望の日時をご記入ください。当日2時間前までのご予約が可能です。対応時間は平日17:00〜24:00／土日祝13:00〜24:00です。（例：10月5日(日) 19:00〜）基本はZoomで実施します。
+            ご希望の日時をご記入ください。対応時間は平日17:00〜24:00／土日祝13:00〜24:00です。（例：10月5日(日) 19:00〜）基本はZoomで実施します。
           </p>
           <input class="form-input" type="text" id="hope1" name="希望日時（第一希望）" required>
         </div>
 
+        <div class="form-group">
+          <label class="form-label" for="student_name">生徒さんのお名前<span class="required">必須</span></label>
+          <input class="form-input" type="text" id="student_name" name="生徒さんのお名前" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="line_name">LINE上の表示名<span class="required">必須</span></label>
+          <p class="form-help">
+            公式LINEでご連絡する際に必要です。LINEに登録されている「名前」を、絵文字も含めて正確にご記入ください。（例：田中たろう🎮）<br>
+            LINEアプリの「ホーム」→ご自身のアイコンをタップすると確認できます。正確な表記が分からない場合は、分かる範囲でご記入ください。送信後に公式LINEで確認しますので、ご安心ください。
+          </p>
+          <input class="form-input" type="text" id="line_name" name="LINE上の表示名" required>
+        </div>
+
+        <details class="lp-optional"><summary>任意の項目（第二希望・通話方法・補足など）</summary>
         <div class="form-group">
           <label class="form-label" for="hope2">希望日時（第二希望）<span style="color:var(--text-soft);font-weight:400;font-size:.78rem;margin-left:6px;">任意</span></label>
           <input class="form-input" type="text" id="hope2" name="希望日時（第二希望）">
@@ -150,21 +119,6 @@
           <p class="form-help">オンライン解説は基本的にZoomで実施します。</p>
           <div class="form-checkbox-grid">
             <label class="form-checkbox-item"><input type="checkbox" name="通話方法" value="Zoomの利用が難しい（LINEビデオ通話を希望）"><span>Zoomの利用が難しい（LINEビデオ通話を希望）</span></label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <div class="line-photo-notice">
-            <span class="line-photo-notice-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 6 9-6"/></svg>
-            </span>
-            <div>
-              <p class="line-photo-notice-title">質問したい問題の写真について</p>
-              <p class="form-help" style="margin-bottom:0;">
-                このフォームの送信後、ページ最下部に表示されている公式LINEをお友だち追加のうえ、分からない問題の写真をそのままLINEで送ってください。保護者の方にも公式LINEをお友だち追加いただきます。<br>
-                写真を確認のうえ、ご希望の日時でオンライン解説（基本はZoom）をご案内します。無料体験は2回までご利用いただけます。問題文だけでなく、どこまで自分で解いたか分かるノートの写真も一緒に送っていただけると、より的確な解説ができます。
-              </p>
-            </div>
           </div>
         </div>
 
@@ -188,6 +142,8 @@
           </select>
         </div>
 
+        </details>
+
         <div class="form-group">
           <label class="form-label">保護者の方の同意<span class="required">必須</span></label>
           <p class="form-help">ご利用には保護者の方の同意が必要です。</p>
@@ -198,122 +154,12 @@
 
         <input type="hidden" name="_subject" value="【soLVia】無料体験のお申し込みがありました">
 
-        <button type="submit" class="form-submit-btn" id="formSubmitBtn">無料体験に申し込む</button>
+        <button type="submit" class="form-submit-btn" id="formSubmitBtn">無料で体験を申し込む</button>
 
         <div class="form-status" id="formStatus"></div>
       </form>
     </div>
   </div>
-
-  <div class="section section-tint enroll" id="enrollRoot">
-  <div class="wrap">
-    <div style="text-align:center;">
-      <div class="eyebrow">ENROLLMENT</div>
-      <h2 id="enroll">本加入のお申し込み</h2>
-    </div>
-    <p class="e-intro">ご利用には保護者の方のお申し込みが必要です。無料体験を受けていない方も、そのままお申し込みいただけます。1回のお申し込みにつき、生徒さん1名分をご入力ください。</p>
- 
-    <div id="eNotReady" class="e-sec" hidden style="text-align:center;">
-      <h3>本加入のお申し込みは準備中です</h3>
-      <p class="form-help">ご案内の準備が整い次第、こちらから受け付けを開始します。お急ぎの場合は公式LINEまたはメールでお問い合わせください。</p>
-    </div>
-    <div id="eAdmin" class="e-admin" hidden></div>
- 
-    <form class="solvia-form" id="enrollForm" novalidate action="https://formspree.io/f/mwllppkp" method="POST" hidden>
- 
-      <div id="eStepInput">
-        <div class="e-sec">
-          <h3>1. 生徒さんの情報</h3>
-          <div class="form-group"><label class="form-label" for="e_sname">生徒氏名<span class="required">必須</span></label><input class="form-input" id="e_sname" name="生徒氏名" required></div>
-          <div class="form-group"><label class="form-label" for="e_skana">生徒氏名（フリガナ）<span class="required">必須</span></label><input class="form-input" id="e_skana" name="生徒氏名（フリガナ）" required></div>
-          <div class="form-group"><label class="form-label" for="e_grade">学年<span class="required">必須</span></label>
-            <select class="form-select" id="e_grade" name="学年" required><option value="">選択してください</option>
-              <option>小学5年生</option><option>小学6年生</option>
-              <option>中学1年生</option><option>中学2年生</option><option>中学3年生</option><option>高校1年生</option><option>高校2年生</option><option>高校3年生</option><option>その他</option></select></div>
-          <div class="form-group"><label class="form-label" for="e_school">学校名<span style="color:var(--text-soft);font-weight:400;font-size:.78rem;margin-left:6px;">任意</span></label><input class="form-input" id="e_school" name="学校名"></div>
-        </div>
- 
-        <div class="e-sec">
-          <h3>2. 保護者の方の情報</h3>
-          <div class="form-group"><label class="form-label" for="e_pname">保護者氏名<span class="required">必須</span></label><input class="form-input" id="e_pname" name="保護者氏名" required></div>
-          <div class="form-group"><label class="form-label" for="e_pkana">保護者氏名（フリガナ）<span class="required">必須</span></label><input class="form-input" id="e_pkana" name="保護者氏名（フリガナ）" required></div>
-          <div class="form-group"><label class="form-label" for="e_mail">メールアドレス<span class="required">必須</span></label>
-            <p class="form-help">お申し込み内容の確認、お支払いのご案内、契約に関するご連絡に使用します。受信拒否設定をしている場合は、soLViaからのメールを受け取れるよう設定してください。</p>
-            <input class="form-input" type="email" id="e_mail" name="メールアドレス" required autocomplete="email"></div>
-          <div class="form-group"><label class="form-label" for="e_rel">生徒さんとの続柄<span class="required">必須</span></label>
-            <select class="form-select" id="e_rel" name="続柄" required><option value="">選択してください</option><option>父</option><option>母</option><option>その他</option></select></div>
-        </div>
- 
-        <div class="e-sec">
-          <h3>3. 無料体験のご利用歴</h3>
-          <div class="form-group" data-group="trial"><label class="form-label">soLViaの無料体験を利用したことがありますか？<span class="required">必須</span></label>
-            <div class="form-checkbox-grid">
-              <label class="form-checkbox-item"><input type="radio" name="無料体験の利用歴" value="利用したことがある"><span>利用したことがある</span></label>
-              <label class="form-checkbox-item"><input type="radio" name="無料体験の利用歴" value="利用したことがない"><span>利用したことがない</span></label></div></div>
-        </div>
- 
-        <div class="e-sec">
-          <h3>4. ご希望のプラン</h3>
-          <p class="form-help">金額はすべて税込です。1つ選択してください。</p>
-          <div class="form-group" data-group="plan"><div class="plan-grid" id="ePlans"></div><span class="e-err" hidden></span></div>
-          <p class="e-notes">・個別解説の未使用回数は、最大2回分まで翌月に繰り越せます。<br>・アウトプット授業の未使用回数は、繰り越せません。<br>・アウトプット授業は1回標準60分です（必要に応じて、講師の判断で最大15分まで延長します）。</p>
-        </div>
- 
-        <div class="e-sec">
-          <h3>5. 学習について</h3>
-          <div class="form-group" data-group="subj"><label class="form-label">主に学習したい科目<span class="required">必須</span></label>
-            <p class="form-help">複数選択できます。</p>
-            <div class="form-checkbox-grid">
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="算数"><span>算数</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="国語"><span>国語</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="数学"><span>数学</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="英語"><span>英語</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="理科"><span>理科</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="社会"><span>社会</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="物理"><span>物理</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="化学"><span>化学</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="日本史"><span>日本史</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="公共"><span>公共</span></label>
-              <label class="form-checkbox-item"><input type="checkbox" name="科目" value="その他"><span>その他</span></label></div></div>
-          <div class="form-group"><label class="form-label" for="e_goal">学習の目的・目標<span style="color:var(--text-soft);font-weight:400;font-size:.78rem;margin-left:6px;">任意</span></label>
-            <p class="form-help">定期テスト対策、模試対策、入試対策、苦手科目の克服など、学習の目的や目標があれば入力してください。</p><textarea class="form-textarea" id="e_goal" name="学習の目的・目標"></textarea></div>
-          <div class="form-group"><label class="form-label" for="e_weak">現在、特に苦手としている分野<span style="color:var(--text-soft);font-weight:400;font-size:.78rem;margin-left:6px;">任意</span></label>
-            <p class="form-help">現在苦手としている科目・単元などがあれば入力してください。具体的な問題がなくても構いません。</p><textarea class="form-textarea" id="e_weak" name="苦手分野"></textarea></div>
-          <div class="form-group"><label class="form-label" for="e_other">その他、事前に伝えておきたいこと<span style="color:var(--text-soft);font-weight:400;font-size:.78rem;margin-left:6px;">任意</span></label><textarea class="form-textarea" id="e_other" name="その他"></textarea></div>
-        </div>
- 
-        <div class="e-sec">
-          <h3>6. お支払い・契約について</h3>
-          <p class="form-help" style="margin-bottom:0;line-height:1.9">・お支払いは銀行振込のみです。クレジットカードはご利用いただけません。<br>・入会金・教材費はかかりません。初回料金は月額料金のみです。<br>・お申し込み内容を確認後、振込先とお支払い期限をご案内します。初回料金の入金確認後にご利用開始となります。<br>・契約は1か月単位で、利用開始日を基準に毎月自動更新されます。更新時は、次の1か月分を前払いでお支払いいただきます。<br>・解約は、保護者の方からメールで、更新日の2週間前までにお申し出ください。詳細は下記の各書類でご確認ください。</p>
-        </div>
- 
-        <div class="e-sec">
-          <h3>7. 各種書類のご確認と同意</h3>
-          <p class="form-help">各書類をお読みのうえ、同意してください。</p>
-          <div id="eDocs"></div>
-          <div class="form-group" data-group="agree" style="margin-top:18px;margin-bottom:0"><div class="form-checkbox-grid" id="eAgrees"></div><span class="e-err" hidden></span></div>
-        </div>
- 
-        <div class="e-actions"><button type="button" class="form-submit-btn" id="eToConfirm">入力内容を確認する</button></div>
-      </div>
- 
-      <div id="eStepConfirm" hidden>
-        <div class="e-sec"><h3>入力内容のご確認</h3><p class="form-help">内容をご確認のうえ、「この内容で申し込む」を押してください。</p>
-          <table class="e-sum" id="eSummary"></table>
-          <div class="form-group" style="margin:18px 0 0"><div class="form-checkbox-grid"><label class="form-checkbox-item"><input type="checkbox" id="e_confirm"><span>入力内容に誤りがないことを確認しました</span></label></div><span class="e-err" hidden id="eConfirmErr"></span></div></div>
-        <div class="e-actions"><button type="button" class="e-back" id="eBack">入力に戻る</button><button type="submit" class="form-submit-btn" id="eSubmit">この内容で申し込む</button></div>
-        <div class="form-status" id="eStatus" role="alert"></div>
-      </div>
-    </form>
- 
-    <div id="eDone" class="e-done" hidden>
-      <h3 style="color:var(--e-navy)">本加入のお申し込みを受け付けました</h3>
-      <p>soLViaにお申し込みいただき、ありがとうございます。<br>お申し込み内容を確認後、ご登録いただいたメールアドレス宛に、今後のお手続きとお支払いについてご案内いたします。<br>初回料金の入金確認後にサービスをご利用いただけます。<br>運営者からのメールをご確認ください。</p>
-      <p class="form-help">公式LINEもあわせてお友だち追加ください。</p>
-      <a class="btn btn-outline-navy" id="eLine" target="_blank" rel="noopener">公式LINEを追加する</a>
-    </div>
-  </div>
-</div>
 
   <div class="section section-tint compact">
     <div class="wrap" style="text-align:center;">
@@ -325,53 +171,12 @@
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="social-links">
-      <div class="social-item">
-        <a href="https://lin.ee/7RnWp3B" target="_blank" rel="noopener" class="social-icon social-line" aria-label="LINE公式アカウント">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.58 2 10c0 3.94 3.53 7.22 8.3 7.86.32.07.76.21.87.49.1.25.06.65.03.9 0 0-.12.7-.14.85-.04.25-.2.98.86.53 1.05-.44 5.68-3.35 7.75-5.73C21.06 13.1 22 11.63 22 10c0-4.42-4.48-8-10-8Zm-3.3 10.6H7.1a.32.32 0 0 1-.32-.32V7.87c0-.18.14-.32.32-.32h1.6c.18 0 .32.14.32.32v3.4h1.68c.18 0 .32.15.32.33v.68a.32.32 0 0 1-.32.32Zm2.15 0h-.55a.32.32 0 0 1-.32-.32v-4.4c0-.18.14-.32.32-.32h.55c.18 0 .32.14.32.32v4.4a.32.32 0 0 1-.32.32Zm5.02 0h-.6a.33.33 0 0 1-.26-.13l-2.02-2.73v2.54c0 .18-.14.32-.32.32h-.55a.32.32 0 0 1-.32-.32v-4.4c0-.18.14-.32.32-.32h.6c.1 0 .2.05.26.13l2.02 2.73V7.87c0-.18.14-.32.32-.32h.55c.18 0 .32.14.32.32v4.4a.32.32 0 0 1-.32.33Zm3.9-3.73h-1.8v.75h1.8c.18 0 .32.14.32.32v.55a.32.32 0 0 1-.32.32h-1.8v.75h1.8c.18 0 .32.15.32.33v.55a.32.32 0 0 1-.32.32h-2.67a.32.32 0 0 1-.32-.32v-4.4c0-.18.14-.32.32-.32h2.67c.18 0 .32.14.32.32v.55a.32.32 0 0 1-.32.32Z"/></svg>
-        </a>
-        <span class="social-item-label">公式LINE</span>
-      </div>
-
-      <div class="social-item">
-        <a href="https://www.instagram.com/solvia.724.gt?igsi=aDB1bjBmbHdyYTA%3D&utm_source=qr" target="_blank" rel="noopener" class="social-icon social-instagram" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .25 2.7.53.7.28 1.3.65 1.9 1.25.6.6.97 1.2 1.25 1.9.28.7.47 1.5.53 2.7.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 2-.53 2.7a5.4 5.4 0 0 1-1.25 1.9 5.4 5.4 0 0 1-1.9 1.25c-.7.28-1.5.47-2.7.53-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.25-2.7-.53a5.4 5.4 0 0 1-1.9-1.25 5.4 5.4 0 0 1-1.25-1.9c-.28-.7-.47-1.5-.53-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-2 .53-2.7.28-.7.65-1.3 1.25-1.9a5.4 5.4 0 0 1 1.9-1.25c.7-.28 1.5-.47 2.7-.53C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.52 0-4.77.07-1 .05-1.55.21-1.91.35-.48.19-.82.4-1.18.77-.36.36-.58.7-.77 1.18-.14.36-.3.9-.35 1.9C3 9.28 3 9.65 3 12s0 3.52.07 4.77c.05 1 .21 1.55.35 1.9.19.48.4.82.77 1.18.36.36.7.58 1.18.77.36.14.9.3 1.91.35 1.25.06 1.62.07 4.77.07s3.52 0 4.77-.07c1-.05 1.55-.21 1.91-.35.48-.19.82-.4 1.18-.77.36-.36.58-.7.77-1.18.14-.36.3-.9.35-1.9.06-1.25.07-1.62.07-4.77s0-3.52-.07-4.77c-.05-1-.21-1.55-.35-1.9a3.1 3.1 0 0 0-.77-1.18 3.1 3.1 0 0 0-1.18-.77c-.36-.14-.9-.3-1.91-.35C15.52 4 15.15 4 12 4Zm0 3.4A4.6 4.6 0 1 1 7.4 12 4.6 4.6 0 0 1 12 7.4Zm0 1.8a2.8 2.8 0 1 0 2.8 2.8A2.8 2.8 0 0 0 12 9.2Zm4.8-2a1.08 1.08 0 1 1-1.08 1.08A1.08 1.08 0 0 1 16.8 7.2Z"/></svg>
-        </a>
-        <span class="social-item-label">Instagram</span>
-      </div>
-
-      <div class="social-item">
-        <a href="https://www.tiktok.com/@solvia.724?_r=1&_t=ZS-99HRM1F8xhX" target="_blank" rel="noopener" class="social-icon social-tiktok" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.9c0 1.5-1.2 2.7-2.7 2.7a2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.3 0 .6 0 .9.1V10c-.3 0-.6-.06-.9-.06A5.9 5.9 0 0 0 4.8 15.9a5.9 5.9 0 0 0 5.9 5.9 5.9 5.9 0 0 0 5.9-5.9V8.4a8.2 8.2 0 0 0 4.6 1.4V6.6a4.9 4.9 0 0 1-4.6-4.6Z"/></svg>
-        </a>
-        <span class="social-item-label">TikTok</span>
-      </div>
-
-      <div class="social-item">
-        <a href="https://youtube.com/@solvia__724?si=nAznKishrnshzKH8" target="_blank" rel="noopener" class="social-icon social-youtube" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4 0-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.5c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.2 6.5.2 6.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.5c0-1.8-.2-3.6-.2-3.6ZM9.9 15.3V8.7l6 3.3-6 3.3Z"/></svg>
-        </a>
-        <span class="social-item-label">YouTube</span>
-      </div>
-
-      <div class="social-item">
-        <a href="https://x.com/solvia724gt?s=11" target="_blank" rel="noopener" class="social-icon social-x" aria-label="X">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L1 2h7l4.9 6.4Zm-1.2 18h1.9L7.4 4H5.4Z"/></svg>
-        </a>
-        <span class="social-item-label">X</span>
-      </div>
-    </div>
-    <div style="margin:0 0 16px;font-size:.85rem;line-height:1.8;">
-      運営者情報：soLVia（ソルビア）／個人経営<br>
-      代表者：蒲田和希<br>
-      お問い合わせ：<a href="mailto:soLVia724.gt@gmail.com">soLVia724.gt@gmail.com</a><br>
-      所在地：オンライン専業のため、事務所所在地の公開表示はありません<br>
-      ※ マイページは、ご契約後にお渡しするsoLVia公式の生徒さん専用ページです。
-    </div>
-    <div>© 2026 soLVia. All Rights Reserved.</div>
-  </div>
+<footer class="lp-footer">
+  <p>運営者情報：soLVia（ソルビア）／個人経営　代表者：蒲田和希<br>
+  お問い合わせ：<a href="mailto:soLVia724.gt@gmail.com">soLVia724.gt@gmail.com</a><br>
+  所在地：オンライン専業のため、事務所所在地の公開表示はありません</p>
+  <nav class="lp-legal"><a href="assets/commerc-trade.pdf">特定商取引法に基づく表記</a><a href="assets/privacy-policy.pdf">プライバシーポリシー</a><a href="assets/rule.pdf">利用規約</a><a href="index.html">トップ</a></nav>
+  <p>© 2026 soLVia. All Rights Reserved.</p>
 </footer>
 
 <script src="script.js"></script>
@@ -379,108 +184,19 @@
 (function(){var sel='.price-card,.material-card,.about-feature,.stat-card,.cycle-step,.callout-box,.section-photo,.founder-profile';var els=[].slice.call(document.querySelectorAll(sel));for(var i=0;i<els.length;i++){els[i].classList.add('reveal');}if(!('IntersectionObserver' in window)){for(var j=0;j<els.length;j++){els[j].classList.add('in');}return;}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});els.forEach(function(e){io.observe(e);});})();
 </script>
 
-  <script>
-(function(){
-/* ===== 管理者設定（ここだけ編集） ===== */
-var CFG={
-  lineUrl:'https://lin.ee/7RnWp3B',   // 公式LINE（空欄なら完了画面のボタン非表示）
-  // 書類URL。完成したPDFのパス/URLを入れる。空欄＝未設定。
-  docs:[
-    {key:'terms',   title:'利用規約',               url:'assets/rule.pdf', agree:'利用規約を確認し、同意します。'},
-    {key:'privacy', title:'プライバシーポリシー',   url:'assets/privacy-policy.pdf', agree:'プライバシーポリシーを確認しました。'},
-    {key:'tokushou',title:'特定商取引法に基づく表記',url:'assets/commerc-trade.pdf', agree:null},
-    {key:'payment', title:'料金・支払い条件',       url:'assets/price-rule.pdf', agree:'支払い条件を確認しました。'},
-    {key:'cancel',  title:'解約条件',               url:'assets/cancel.pdf', agree:'解約条件を確認しました。'}
-  ],
-  plans:[
-    {id:'復習プラン',name:'復習プラン',price:'7,980',kai:'月3回まで',out:'なし'},
-    {id:'定着プラン',name:'定着プラン',price:'14,980',kai:'月5回まで',out:'月2回まで（1回標準60分）'},
-    {id:'実践プラン',name:'実践プラン',price:'19,980',kai:'月7回まで',out:'月4回まで（1回標準60分）'}
-  ]
-};
-/* ===== ここから下は通常編集不要 ===== */
-var $=function(s){return document.querySelector(s)};
-var form=$('#enrollForm');if(!form)return;
-var unset=CFG.docs.filter(function(d){return !d.url});
-var preview=/[?&]preview=1/.test(location.search);
-var ready=unset.length===0;
-if(!ready&&!preview){$('#eNotReady').hidden=false;return;}
-form.hidden=false;
-if(!ready){var a=$('#eAdmin');a.hidden=false;a.textContent='【管理者プレビュー】PDF未設定の書類があります（'+unset.map(function(d){return d.title}).join('、')+'）。すべて設定するまで送信はできず、一般公開画面には本フォームは表示されません。';}
- 
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- 
-$('#ePlans').innerHTML=CFG.plans.map(function(p){
-  return '<label class="plan"><input type="radio" name="希望プラン" value="'+esc(p.id+'（月額'+p.price+'円・税込）')+'"><span class="plan-body"><span class="plan-name">'+esc(p.name)+'</span><span class="plan-price">'+p.price+'円<small>／月（税込）</small></span><dl><dt>オンライン解説</dt><dd>'+esc(p.kai)+'</dd><dt>アウトプット授業</dt><dd>'+esc(p.out)+'</dd></dl></span></label>';
-}).join('');
- 
-$('#eDocs').innerHTML=CFG.docs.map(function(d,i){
-  if(!d.url)return '<div class="doc unset"><strong>'+esc(d.title)+'</strong><span class="badge">PDF未設定（管理者向け表示）</span></div>';
-  return '<div class="doc" data-i="'+i+'"><strong>'+esc(d.title)+'</strong><a href="'+esc(d.url)+'" target="_blank" rel="noopener">開いて読む（PDF）</a></div>';
-}).join('');
-// リンク切れ検知
-CFG.docs.forEach(function(d,i){if(!d.url)return;fetch(d.url,{method:'HEAD'}).then(function(r){if(!r.ok)throw 0}).catch(function(){
-  var el=document.querySelector('.doc[data-i="'+i+'"]');if(el)el.insertAdjacentHTML('beforeend','<span class="bad">読み込めません。お手数ですがメールでお問い合わせください。</span>');});});
- 
-var agrees=[CFG.docs[0].agree,'選択したプランの内容と料金を確認しました。','保護者として、本申し込みおよび生徒の利用に同意します。'].concat(CFG.docs.slice(1).map(function(d){return d.agree})).filter(Boolean);
-$('#eAgrees').innerHTML=agrees.map(function(t,i){return '<label class="form-checkbox-item"><input type="checkbox" class="e-agree" value="同意済み" name="同意'+(i+1)+'"><span>'+esc(t)+'</span></label>'}).join('');
- 
-function checked(sel){return form.querySelectorAll(sel+':checked')}
-function showErr(el,msg){var g=el.closest('.form-group');var e=g&&g.querySelector('.e-err');if(!e){e=document.createElement('span');e.className='e-err';g.appendChild(e)}e.textContent=msg;e.hidden=false;if(el.classList)el.classList.add('is-invalid')}
-function clearErrs(){form.querySelectorAll('.e-err').forEach(function(e){e.hidden=true;e.textContent=''});form.querySelectorAll('.is-invalid').forEach(function(e){e.classList.remove('is-invalid')})}
- 
-function validate(){
-  clearErrs();var first=null;
-  function bad(el,msg){showErr(el,msg);first=first||el}
-  form.querySelectorAll('#eStepInput [required]').forEach(function(f){
-    if(!f.value.trim())bad(f,'入力してください。');
-    else if(f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value))bad(f,'メールアドレスの形式で入力してください。');});
-  if(!checked('input[name="無料体験の利用歴"]').length)bad(form.querySelector('[data-group=trial] input'),'いずれか1つを選択してください。');
-  if(!checked('input[name="希望プラン"]').length)bad(form.querySelector('[data-group=plan] input'),'プランを1つ選択してください。');
-  if(!checked('input[name="科目"]').length)bad(form.querySelector('[data-group=subj] input'),'科目を1つ以上選択してください。');
-  if(checked('.e-agree').length!==agrees.length)bad(form.querySelector('.e-agree'),'すべての項目への同意が必要です。');
-  if(!ready)bad(form.querySelector('[data-group=agree] input'),'PDF未設定のため送信できません。');
-  if(first){(first.scrollIntoView||function(){}).call(first,{behavior:'smooth',block:'center'});if(first.focus)first.focus()}
-  return !first;
-}
-function val(n){var l=form.querySelectorAll('[name="'+n+'"]');var o=[];l.forEach(function(x){if((x.type==='checkbox'||x.type==='radio')){if(x.checked)o.push(x.value)}else o.push(x.value)});return o.join('、')}
-$('#eToConfirm').onclick=function(){
-  if(!validate())return;
-  var rows=['生徒氏名','生徒氏名（フリガナ）','学年','学校名','保護者氏名','保護者氏名（フリガナ）','メールアドレス','続柄','無料体験の利用歴','希望プラン','科目','学習の目的・目標','苦手分野','その他'];
-  $('#eSummary').innerHTML=rows.map(function(n){return '<tr><th>'+esc(n)+'</th><td>'+(esc(val(n))||'―').replace(/\n/g,'<br>')+'</td></tr>'}).join('')+'<tr><th>お支払い</th><td>銀行振込（ゆうちょ銀行）／1か月単位・毎月自動更新</td></tr>';
-  $('#eStepInput').hidden=true;$('#eStepConfirm').hidden=false;form.scrollIntoView({behavior:'smooth'});
-};
-$('#eBack').onclick=function(){$('#eStepConfirm').hidden=true;$('#eStepInput').hidden=false;form.scrollIntoView({behavior:'smooth'})};
- 
-var sending=false;
-var st=$('#eStatus');
-function say(msg){st.textContent=msg;st.style.color='#c0392b';st.scrollIntoView({behavior:'smooth',block:'center'})}
-$('#e_confirm').addEventListener('change',function(){$('#eConfirmErr').hidden=true});
-form.addEventListener('submit',function(ev){
-  ev.preventDefault();
-  if(sending)return;
-  st.textContent='';
-  if(!ready){say('PDF未設定の書類があるため送信できません。');return}
-  var ce=$('#eConfirmErr');
-  if(!$('#e_confirm').checked){ce.textContent='ご確認のチェックをお願いします。';ce.hidden=false;return}
-  ce.hidden=true;
-  if(/[^\x00-\x7F]/.test(form.getAttribute('action'))){say('送信先（Formspree）の設定が完了していません。action のIDを確認してください。');return}
-  sending=true;var b=$('#eSubmit');b.disabled=true;b.textContent='送信中…';
-  var fd=new FormData();
-  ['生徒氏名','生徒氏名（フリガナ）','学年','学校名','保護者氏名','保護者氏名（フリガナ）','メールアドレス','続柄','無料体験の利用歴','希望プラン','科目','学習の目的・目標','苦手分野','その他'].forEach(function(n){fd.append(n,val(n))});
-  fd.append('同意事項',agrees.join(' / '));fd.append('入力内容の確認','確認済み');
-  fd.append('_subject','【soLVia】本加入のお申し込みがありました');
-  fetch(form.action,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){
-    if(!r.ok){return r.text().then(function(t){console.error('Formspree',r.status,t);throw new Error('エラー番号 '+r.status)})}
-    form.hidden=true;$('#eDone').hidden=false;
-    if(CFG.lineUrl)$('#eLine').href=CFG.lineUrl;else $('#eLine').hidden=true;
-    $('#eDone').scrollIntoView({behavior:'smooth'});
-  }).catch(function(err){
-    sending=false;b.disabled=false;b.textContent='この内容で申し込む';
-    say('送信できませんでした（'+(err&&err.message?err.message:'通信エラー')+'）。通信状況をご確認のうえ、もう一度お試しください。解決しない場合は soLVia724.gt@gmail.com までご連絡ください。');
-  });
+
+<script>
+/* 科目（必須）が未選択なら送信を止める */
+document.addEventListener('submit',function(e){
+  if(e.target.id!=='solviaForm')return;
+  var b=e.target.querySelectorAll('input[name="科目"]');
+  var ok=[].some.call(b,function(x){return x.checked});
+  b[0].setCustomValidity(ok?'':'科目を1つ以上選択してください。');
+  if(!ok){e.preventDefault();e.stopImmediatePropagation();b[0].reportValidity();}
+},true);
+document.addEventListener('change',function(e){
+  if(e.target.name==='科目'){var f=document.querySelector('#solviaForm input[name="科目"]');if(f)f.setCustomValidity('');}
 });
-})();
 </script>
 </body>
 </html>
