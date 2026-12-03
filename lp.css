@@ -69,3 +69,11 @@ main>.lp-cta{padding:0 20px 40px}
 .lp-footer .social-tiktok,.lp-footer .social-x{background:#000;border:1px solid #4a5674}
 .lp-footer .social-youtube{background:#f00}
 .lp-footer .social-item-label{font-size:.7rem;white-space:nowrap}
+/* トップのヘッダーを下層ページと同じ見た目にする */
+body.lp .lp-header{display:block;position:fixed;top:0;left:0;right:0;z-index:100;height:auto;padding:0;background:#0d1b36;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.9}
+body.lp .nav-wrap{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 28px}
+body.lp .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+body.lp .brand-text{color:#fff;font-family:'Zen Old Mincho','Noto Serif JP',serif;font-size:1.2rem;font-weight:400;letter-spacing:.04em}
+body.lp main{padding-top:65px}
+body.lp .lp-sec{scroll-margin-top:65px}
+@media(max-width:760px){body.lp .nav-wrap{padding:12px 16px;gap:8px}body.lp .brand-text{font-size:.85rem}body.lp main{padding-top:61px}}
