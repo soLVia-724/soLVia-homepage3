@@ -76,4 +76,8 @@ body.lp .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 body.lp .brand-text{color:#fff;font-family:'Zen Old Mincho','Noto Serif JP',serif;font-size:1.2rem;font-weight:400;letter-spacing:.04em}
 body.lp main{padding-top:65px}
 body.lp .lp-sec{scroll-margin-top:65px}
-@media(max-width:760px){body.lp .nav-wrap{padding:12px 16px;gap:8px}body.lp .brand-text{font-size:.85rem}body.lp main{padding-top:61px}}
+@media(max-width:760px){
+  body.lp .nav-wrap{padding:12px 16px;gap:8px}
+  body.lp .brand-text{font-size:.85rem}
+  body.lp main{padding-top:61px}
+}
