@@ -18,6 +18,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lp.css">
+<style>
+/* 三本線メニュー */
+body.lp .lp-head-btn{white-space:nowrap}
+.lp-menu-btn{flex:0 0 auto;width:44px;height:44px;margin:-4px -10px -4px 6px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lp-menu-btn span{display:block;width:24px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.lp-menu-btn:focus-visible,.lp-menu a:focus-visible{outline:3px solid #4fb3e0;outline-offset:-3px}
+.lp-menu{position:absolute;top:100%;right:0;width:min(320px,100%);max-height:calc(100vh - 64px);overflow-y:auto;background:#0d1b36;border-radius:0 0 0 12px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.lp-menu[hidden]{display:none}
+.lp-menu ul{list-style:none;margin:0;padding:4px 0 12px}
+.lp-menu li{border-top:1px solid rgba(255,255,255,.12)}
+.lp-menu a{display:block;padding:12px 20px;color:#fff;font-weight:700;font-size:1rem;line-height:1.6;text-decoration:none}
+.lp-menu a:hover{background:#1a4a85}
+@media(max-width:480px){body.lp .brand{min-width:0}body.lp .brand-text{line-height:1.35;word-break:keep-all}}
+@media(max-width:350px){body.lp .brand-text{font-size:.72rem}body.lp .lp-head-btn{padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){.lp-menu-btn span{transition:none}}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,7 +68,19 @@
       <span class="brand-text">ソルビア　オンライン学習塾</span>
     </a>
     <a class="lp-head-btn" href="contact.html">無料体験</a>
+    <button type="button" class="lp-menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
   </div>
+  <nav class="lp-menu" id="siteMenu" aria-label="メインメニュー" hidden>
+    <ul>
+      <li><a href="price.html">料金ページ</a></li>
+      <li><a href="#price">プラン比較</a></li>
+      <li><a href="service.html">サービス詳細</a></li>
+      <li><a href="#proof">講師紹介</a></li>
+      <li><a href="about.html">代表の想い</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="contact.html">無料体験に申し込む</a></li>
+    </ul>
+  </nav>
 </header>
 <main>
 <div class="lp-hero"><div class="lp-wrap lp-hero-grid">
@@ -161,5 +192,23 @@
   <nav class="lp-legal"><a href="assets/commerc-trade.pdf">特定商取引法に基づく表記</a><a href="assets/privacy-policy.pdf">プライバシーポリシー</a><a href="assets/rule.pdf">利用規約</a><a href="price.html">料金の詳細条件</a><a href="about.html">代表の想い</a><a href="service.html">サービス詳細</a><a href="articles/junior-math.html">中学数学の勉強法</a><a href="articles/math-question.html">数学が分からないとき</a><a href="articles/home-study.html">家で勉強できないとき</a><a href="articles/high-school-math.html">高校数学の勉強法</a></nav>
   <p>© 2026 soLVia. All Rights Reserved.</p>
 </footer>
+<script>
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var menu = document.getElementById('siteMenu');
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
