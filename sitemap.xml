@@ -1,50 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://solvia-study.com/</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/about.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/service.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/price.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/contact.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/enroll.html</loc>
-    <lastmod>2026-12-03</lastmod>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/articles/junior-math.html</loc>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/articles/math-question.html</loc>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/articles/home-study.html</loc>
-  </url>
-
-  <url>
-    <loc>https://solvia-study.com/articles/high-school-math.html</loc>
-  </url>
-
+  <url><loc>https://solvia-study.com/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/about.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/service.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/price.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/contact.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/enroll.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/articles/junior-math.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/articles/math-question.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/articles/home-study.html</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solvia-study.com/articles/high-school-math.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
