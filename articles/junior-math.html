@@ -11,6 +11,14 @@
 
 <link rel="icon" href="../assets/logo.JPG">
 
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="soLVia（ソルビア）">
+<meta property="og:title" content="中学生の数学勉強法｜成績を伸ばす5つのポイント｜soLVia">
+<meta property="og:description" content="中学生の数学の勉強法を解説。数学が苦手になる原因や、基本問題の解き方、間違えた問題の復習方法、分からない問題への対処法など、成績を伸ばすための具体的な勉強法を紹介します。">
+<meta property="og:url" content="https://solvia-study.com/articles/junior-math.html">
+<meta property="og:image" content="https://solvia-study.com/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="canonical" href="https://solvia-study.com/articles/junior-math.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,8 +263,74 @@ footer img {
   }
 }
 
+/* 三本線メニュー */
+.lp-menu-btn{flex:0 0 auto;width:44px;height:44px;margin:-4px -10px -4px 6px;padding:0;border:0;background:none;color:#0d1b36;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lp-menu-btn span{display:block;width:24px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.lp-menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.lp-menu-btn:focus-visible,.lp-menu a:focus-visible{outline:3px solid #4fb3e0;outline-offset:-3px}
+.lp-menu{position:absolute;top:100%;right:0;width:min(320px,100%);max-height:calc(100vh - 64px);overflow-y:auto;background:#0d1b36;border-radius:0 0 0 12px;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.lp-menu[hidden]{display:none}
+.lp-menu ul{list-style:none;margin:0;padding:4px 0 12px}
+.lp-menu li{border-top:1px solid rgba(255,255,255,.12)}
+.lp-menu a{display:block;padding:12px 20px;color:#fff;font-weight:700;font-size:1rem;line-height:1.6;text-decoration:none}
+.lp-menu a:hover{background:#1a4a85}
+@media(prefers-reduced-motion:reduce){.lp-menu-btn span{transition:none}}
+header{position:sticky;top:0;z-index:100}
+article h2{scroll-margin-top:90px}
+.related{margin-top:60px}
+.related a,.cta .cta-links a{color:#1a4a85;font-weight:700}
+.cta .cta-links{margin:20px 0 0}
+
 </style>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "中学生の数学勉強法｜成績を伸ばすために今日からできる5つのポイント",
+      "description": "中学生の数学の勉強法を解説。数学が苦手になる原因や、基本問題の解き方、間違えた問題の復習方法、分からない問題への対処法など、成績を伸ばすための具体的な勉強法を紹介します。",
+      "mainEntityOfPage": "https://solvia-study.com/articles/junior-math.html",
+      "image": "https://solvia-study.com/assets/hero.jpg",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Organization",
+        "name": "soLVia",
+        "url": "https://solvia-study.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "soLVia",
+        "url": "https://solvia-study.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://solvia-study.com/assets/logo.JPG"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://solvia-study.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "中学生の数学勉強法",
+          "item": "https://solvia-study.com/articles/junior-math.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
@@ -270,15 +344,22 @@ footer img {
       <span class="brand-text">soLVia</span>
     </a>
 
-    <nav>
-      <ul>
-        <li><a href="../index.html">ホーム</a></li>
-        <li><a href="../service.html">サービス内容</a></li>
-        <li><a href="../price.html">料金</a></li>
-        <li><a href="../contact.html">お問い合わせ</a></li>
-      </ul>
-    </nav>
+    <button type="button" class="lp-menu-btn" id="siteMenuBtn" aria-label="メニュー" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span></button>
 
+  </div>
+
+  <div class="lp-menu" id="siteMenu" role="navigation" aria-label="メインメニュー" hidden>
+    <ul>
+      <li><a href="../index.html">トップ</a></li>
+      <li><a href="../price.html">料金ページ</a></li>
+      <li><a href="../index.html#price">プラン比較</a></li>
+      <li><a href="../service.html">サービス詳細</a></li>
+      <li><a href="../index.html#proof">講師紹介</a></li>
+      <li><a href="../about.html">代表の想い</a></li>
+      <li><a href="../index.html#faq">よくある質問</a></li>
+      <li><a href="../index.html#articles">勉強お役立ち記事</a></li>
+      <li><a href="../contact.html">無料体験に申し込む</a></li>
+    </ul>
   </div>
 
 </header>
@@ -290,6 +371,8 @@ footer img {
 
   <div class="breadcrumb">
     <a href="../index.html">ホーム</a>
+    ｜
+    <a href="../index.html#articles">勉強お役立ち記事</a>
     ｜
     中学生の数学勉強法
   </div>
@@ -558,34 +641,40 @@ footer img {
 
         <div class="cta">
 
-      <h2>soLViaは、分からない問題に特化した個別解説動画サービスです</h2>
+      <h2>分からない問題を、1対1で質問して解決しませんか？</h2>
 
       <p>
-        soLViaは、中学生・高校生を対象にした個別解説動画サービスです。
+        soLViaは、小学5・6年生・中学生・高校生向けの、完全1対1のオンライン解説サービスです。
       </p>
 
       <p>
-        勉強中に分からない問題が出てきたら、写真を撮って送るだけ。
-        講師があなた専用の解説動画を作成し、原則24時間以内にお届けします。
+        分からない問題の写真を公式LINEで送り、予約した日時にZoomで講師の解説を受けられます。
+        Zoomのご利用が難しい場合は、LINEビデオ通話でも対応します。
       </p>
 
       <p>
-        「解説を読んでも、なぜそうなるのか分からない」
-        「自分が分からなかったところを、もう一度確認したい」
-        という場合にも、自分のペースで何度でも解説動画を見返すことができます。
-      </p>
-
-      <p>
-        分からない問題をそのままにしない勉強習慣を、
-        soLViaと一緒につくってみませんか？
+        1回の時間は<strong>無制限</strong>なので、
+        「なぜそうなるのか」が分かるまで、その場で質問できます。
+        無料体験は2回までで、体験後の入会は任意です。
       </p>
 
       <a href="../contact.html" class="btn">
-        無料体験はこちら
+        無料体験を申し込む（2回まで無料）
       </a>
+
+      <p class="cta-links"><a href="../service.html">サービス内容を見る</a>　<a href="../price.html">料金を見る</a></p>
 
     </div>
 
+
+    <div class="related">
+      <h2>あわせて読みたい記事</h2>
+      <ul>
+        <li><a href="high-school-math.html">高校生の数学勉強法</a></li>
+        <li><a href="math-question.html">数学の問題が分からないときの勉強法</a></li>
+        <li><a href="home-study.html">家で勉強できない原因と始め方</a></li>
+      </ul>
+    </div>
 
     <div class="back-home">
       <a href="../index.html">
@@ -611,5 +700,23 @@ footer img {
 </footer>
 
 
+<script>
+(function () {
+  var btn = document.getElementById('siteMenuBtn');
+  var menu = document.getElementById('siteMenu');
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { setOpen(menu.hidden); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
